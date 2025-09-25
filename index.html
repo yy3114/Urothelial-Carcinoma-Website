@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>膀胱癌灌注治療說明</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .card {
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            color: #fff;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.15);
+        }
+        .bg-color-1 { background-color: #3b82f6; } /* blue-500 */
+        .bg-color-2 { background-color: #10b981; } /* emerald-500 */
+        .bg-color-3 { background-color: #f59e0b; } /* amber-500 */
+        .bg-color-4 { background-color: #ef4444; } /* red-500 */
+        .bg-color-5 { background-color: #8b5cf6; } /* violet-500 */
+        .bg-color-6 { background-color: #ec4899; } /* pink-500 */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .modal-content {
+            background-color: white;
+            padding: 32px;
+            border-radius: 12px;
+            max-width: 90%;
+            max-height: 90%;
+            overflow-y: auto;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+        .modal.open {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal.open .modal-content {
+            transform: scale(1);
+        }
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 2rem;
+            line-height: 1;
+            color: #4b5563;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background-color: #3b82f6;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 9999px;
+            font-weight: 600;
+            text-align: center;
+            transition: background-color 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #2563eb;
+        }
+    </style>
+</head>
+<body class="p-6 sm:p-10">
+
+    <!-- Header Section -->
+    <header class="text-center mb-10">
+        <h1 class="text-3xl sm:text-4xl font-bold text-gray-800 mb-2">膀胱癌灌注治療</h1>
+        <p class="text-base sm:text-lg text-gray-600">點擊卡片以了解更多關於治療過程與藥物</p>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="container grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+
+        <!-- Card 1: 什麼是灌注治療 -->
+        <div class="card bg-color-1" data-title="什麼是膀胱灌注治療？" data-content="<p class='text-gray-600'>膀胱灌注治療是一種將藥物直接灌注到膀胱內的局部治療，旨在直接作用於膀胱內壁的癌細胞，同時減少藥物對全身的影響。它通常在經尿道膀胱腫瘤切除手術（TURBT）後進行，目的是預防癌症復發。</p><p class='text-gray-600'>這種治療的優點在於，高濃度的藥物可以精準地作用於病灶，而不會產生全身性化療的強烈副作用，如脫髮或噁心嘔吐。</p>">
+            <h2 class="text-xl font-bold mb-2">治療簡介</h2>
+            <p class="text-white opacity-90">了解灌注治療的定義與目的。</p>
+        </div>
+
+        <!-- Card 2: 治療過程 -->
+        <div class="card bg-color-2" data-title="治療過程詳解" data-content="<div class='space-y-4 text-gray-600'><p>整個治療過程通常只需要幾分鐘，但藥物會留在膀胱內數小時。</p><ul class='list-disc list-inside space-y-2'><li><strong>準備：</strong> 您需要排空膀胱。</li><li><strong>灌注：</strong> 醫生會將一根柔軟的導管從尿道插入膀胱，然後將藥物緩慢注入。</li><li><strong>停留：</strong> 藥物注入後，導管會被移除，您需要保持靜止，讓藥物在膀胱內停留大約1-2小時。這段時間您需要盡量忍住尿意。</li><li><strong>排空：</strong> 停留時間結束後，您可以排空膀胱。</li></ul></div>">
+            <h2 class="text-xl font-bold mb-2">治療過程</h2>
+            <p class="text-white opacity-90">逐步了解治療的每個環節。</p>
+        </div>
+
+        <!-- Card 3: 常見灌注藥物 -->
+        <div class="card bg-color-3" data-title="常見灌注藥物及療效" data-content="<div class='space-y-4 text-gray-600'><h3 class='text-lg font-semibold text-gray-700'>1. 免疫治療藥物：卡介苗 (BCG)</h3><p><strong>作用機制：</strong> 活化膀胱內的免疫系統來攻擊癌細胞。對高風險非肌肉侵犯性膀胱癌（NMIBC）尤其有效。</p><p><strong>預防復發效果：</strong> 多項研究證實，BCG是目前預防高風險膀胱癌復發最有效的藥物。根據不同研究，其長期（1-4年）復發率可降至約<strong>7.9%至30.8%</strong>。對於惡性度較高的腫瘤，BCG的療效遠優於化療藥物。</p><h3 class='text-lg font-semibold text-gray-700'>2. 化學治療藥物</h3><ul class='list-disc list-inside space-y-2'><li><strong>絲裂黴素C (Mitomycin C)：</strong><br><strong>預防復發效果：</strong> 對於中低風險的NMIBC有效。一項大型分析顯示，使用絲裂黴素C可使復發風險降低<strong>約37%</strong>。在某些研究中，其復發率可從48.3%降至36.3%。</li><li><strong>健澤 (Gemcitabine)：</strong><br><strong>預防復發效果：</strong> 作為BCG或絲裂黴素C的替代方案。一項大型臨床試驗顯示，在低度惡性膀胱癌患者中，使用健澤可將4年內復發率從47%降至<strong>35%</strong>。其療效與絲裂黴素C相當，但副作用可能較少。</li><li><strong>表柔比星 (Epirubicin)：</strong><br><strong>預防復發效果：</strong> 另一種常用的化療藥物。研究顯示，一次性灌注表柔比星可使復發率在1年內從28.4%降至<strong>11.8%</strong>，具有顯著的預防效果。</li></ul></div>">
+            <h2 class="text-xl font-bold mb-2">灌注藥物及療效</h2>
+            <p class="text-white opacity-90">認識常用的免疫與化學治療藥物及其效果。</p>
+        </div>
+
+        <!-- Card 4: 副作用與應對 -->
+        <div class="card bg-color-4" data-title="副作用與應對" data-content="<p class='text-gray-600'>雖然灌注治療的副作用比全身化療輕微，但仍可能發生。常見副作用包括：</p><ul class='list-disc list-inside space-y-2 mt-4 text-gray-600'><li><strong>膀胱刺激與頻尿：</strong> 這是最常見的副作用，通常幾天後會緩解。</li><li><strong>血尿：</strong> 尿液中出現少量血液。</li><li><strong>發燒或類似感冒症狀：</strong> 特別是使用BCG時。</li></ul><p class='mt-4 text-gray-600'>如果副作用嚴重或持續，請務必及時通知您的醫療團隊。</p>">
+            <h2 class="text-xl font-bold mb-2">副作用</h2>
+            <p class="text-white opacity-90">了解可能發生的副作用以及如何處理。</p>
+        </div>
+
+        <!-- Card 5: 治療時機與療程 -->
+        <div class="card bg-color-5" data-title="治療時機與療程" data-content="<p class='text-gray-600'>灌注治療通常在經尿道膀胱腫瘤切除手術（TURBT）後數週開始，以確保膀胱內壁已癒合。一個典型的療程可能包括：</p><ul class='list-disc list-inside space-y-2 mt-4 text-gray-600'><li><strong>誘導期：</strong> 每週進行一次灌注，持續6週。</li><li><strong>維持期：</strong> 之後會依據情況，每月或每季度進行一次灌注，持續1-3年，以減少復發風險。</li></ul>">
+            <h2 class="text-xl font-bold mb-2">治療時機</h2>
+            <p class="text-white opacity-90">了解灌注治療的開始時機與療程安排。</p>
+        </div>
+
+        <!-- Card 6: 生活建議 -->
+        <div class="card bg-color-6" data-title="治療期間的生活建議" data-content="<p class='text-gray-600'>在灌注治療期間，適當的生活調整可以幫助您更好地應對。</p><ul class='list-disc list-inside space-y-2 mt-4 text-gray-600'><li><strong>多喝水：</strong> 治療後多喝水可以幫助沖洗膀胱，減少刺激。</li><li><strong>避免劇烈運動：</strong> 治療當天應避免劇烈活動。</li><li><strong>保持膀胱舒適：</strong> 穿著寬鬆衣物，避免刺激性食物和飲料。</li><li><strong>定期回診：</strong> 遵循醫生的回診安排，進行膀胱鏡檢查或尿液細胞學檢查，以追蹤治療效果。</li></ul>">
+            <h2 class="text-xl font-bold mb-2">生活建議</h2>
+            <p class="text-white opacity-90">提供治療期間的實用生活小撇步。</p>
+        </div>
+    </main>
+
+    <!-- Modal for detailed content -->
+    <div id="infoModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modal-title" class="text-2xl sm:text-3xl font-bold text-gray-800 mb-4"></h2>
+            <div id="modal-body" class="text-gray-600 text-base sm:text-lg leading-relaxed"></div>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript for Modal functionality
+        const modal = document.getElementById('infoModal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalBody = document.getElementById('modal-body');
+        const cards = document.querySelectorAll('.card');
+
+        // Function to open the modal
+        function openModal(title, content) {
+            modalTitle.textContent = title;
+            modalBody.innerHTML = content;
+            modal.classList.add('open');
+        }
+
+        // Function to close the modal
+        function closeModal() {
+            modal.classList.remove('open');
+        }
+
+        // Add click event listeners to all cards
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                const title = card.dataset.title;
+                const content = card.dataset.content;
+                openModal(title, content);
+            });
+        });
+
+        // Close modal when clicking outside of the content
+        modal.addEventListener('click', (event) => {
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Add touch event listeners for mobile devices
+        cards.forEach(card => {
+            card.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                const title = card.dataset.title;
+                const content = card.dataset.content;
+                openModal(title, content);
+            });
+        });
+    </script>
+</body>
+</html>
+
